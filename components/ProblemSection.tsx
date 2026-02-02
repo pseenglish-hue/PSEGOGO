@@ -21,14 +21,18 @@ const problems = [
     tag: "#기초_부족",
     problem: (
       <>
-        <span className="font-bold">기초가 없어</span> 영어가 필요할 때마다<br />
+        <span className="font-bold">기초가 없어</span> 영어가 필요할 때마다
+        <br />
         <span className="font-bold">돈만 쓰게 돼요.</span>
       </>
     ),
     solution: (
       <>
-        👉 <br />한 번 기초를 쌓아두면,<br />
-        이후 공부는 스스로 척척!<br />
+        👉 <br />
+        한 번 기초를 쌓아두면,
+        <br />
+        이후 공부는 스스로 척척!
+        <br />
         <span className="font-bold">영어 독립의 시작은 기초입니다.</span>
       </>
     ),
@@ -37,13 +41,16 @@ const problems = [
     tag: "#입이_안_떨어짐",
     problem: (
       <>
-        머리로는 아는데<br />
+        머리로는 아는데
+        <br />
         <span className="font-bold">입 밖으로 나오질 않아요.</span>
       </>
     ),
     solution: (
       <>
-        👉 <br />영어도 운동처럼 훈련이 필요해요.<br />
+        👉 <br />
+        영어도 운동처럼 훈련이 필요해요.
+        <br />
         <span className="font-bold">매일 말하는 연습이 답이에요.</span>
       </>
     ),
@@ -52,13 +59,16 @@ const problems = [
     tag: "#시간_부족",
     problem: (
       <>
-        공부는 하고 싶은데…<br />
+        공부는 하고 싶은데…
+        <br />
         <span className="font-bold">시간이 부족해요.</span>
       </>
     ),
     solution: (
       <>
-        👉 <br />부담 없이 짧게, 그러나 꾸준히.<br />
+        👉 <br />
+        부담 없이 짧게, 그러나 꾸준히.
+        <br />
         <span className="font-bold">매일 주제 1개씩이면 충분해요!</span>
       </>
     ),
@@ -67,10 +77,9 @@ const problems = [
 
 const ProblemSection = () => {
   const isMobile = useIsMobile();
-  const swiperRef = useRef(null);
+  const swiperRef = useRef<any>(null);
 
-  // ✅ 떠오르는 카드용
-  const revealRef = useRef(null);
+  const revealRef = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
@@ -91,7 +100,6 @@ const ProblemSection = () => {
   return (
     <>
       <section className="relative bg-[#f8f9ff] pt-[120px] pb-[32px] px-4 overflow-hidden font-[Pretendard]">
-
         <style>{`
           @keyframes anxiousShake {
             0% { transform: translateX(0); }
@@ -106,7 +114,6 @@ const ProblemSection = () => {
             animation: anxiousShake 2.8s ease-in-out infinite;
           }
 
-          /* ✅ 스크롤 등장 애니메이션 */
           .reveal-up {
             opacity: 0;
             transform: translateY(24px);
@@ -168,11 +175,19 @@ const ProblemSection = () => {
             <SwiperSlide>
               <div className="bg-[#2f5cff] text-white rounded-[32px] p-[44px] shadow-[0_40px_80px_rgba(47,92,255,0.4)] min-h-[320px] flex justify-center">
                 <div className="flex flex-col items-center text-center gap-8 w-full max-w-[560px]">
-
                   <ul className="space-y-[16px] text-[15px] md:text-[16px] font-medium text-left w-full">
-                    <li>✔️ 마지막 도전!<span className="font-extrabold"> 탄탄한 기초 학습</span></li>
-                    <li>✔️ 원할 때마다<span className="font-extrabold"> 전용 앱 무한 이용</span></li>
-                    <li>✔️ 부담없는 수강<span className="font-extrabold"> 짧은 학습 시간</span></li>
+                    <li>
+                      ✔️ 마지막 도전!
+                      <span className="font-extrabold"> 탄탄한 기초 학습</span>
+                    </li>
+                    <li>
+                      ✔️ 원할 때마다
+                      <span className="font-extrabold"> 전용 앱 무한 이용</span>
+                    </li>
+                    <li>
+                      ✔️ 부담없는 수강
+                      <span className="font-extrabold"> 짧은 학습 시간</span>
+                    </li>
                   </ul>
 
                   <p className="text-yellow-300 font-extrabold text-[22px] md:text-[24px] animate-pulse">
@@ -185,11 +200,9 @@ const ProblemSection = () => {
                   >
                     마지막 영어 공부 도전!
                   </a>
-
                 </div>
               </div>
             </SwiperSlide>
-
           </Swiper>
 
           {/* 좌우 버튼 */}
@@ -206,45 +219,26 @@ const ProblemSection = () => {
           >
             ›
           </button>
-
         </div>
 
         {/* ✅ 스크롤 떠오르는 강조 카드 */}
         <div
           ref={revealRef}
-          className={`relative mt-[100px] mb-[100px] flex justify-center reveal-up ${revealed ? "show" : ""}`}
+          className={`relative mt-[100px] mb-[100px] flex justify-center reveal-up ${
+            revealed ? "show" : ""
+          }`}
         >
-          <div className="
-  bg-white
-  px-5 md:px-8
-  py-4 md:py-5
-  rounded-2xl md:rounded-full
-  shadow-lg
-  border border-gray-100
-  max-w-[92vw] md:max-w-none
-">
-
-<p className="
-  text-[15px] md:text-[19px]
-  font-[700]
-  text-[#222]
-  text-center
-  leading-relaxed
-">
-
-하지만! 영어 공부 핵심은…
-
-<span className="relative inline px-1 font-[900] text-[#3b6cff]">
-구조
-<span className="absolute inset-x-0 bottom-1 h-[8px] bg-[#3b6cff]/20 -z-10 rounded-sm"></span>
-</span>
-
-에 있다는 사실!
-
-</p>
-</div>
-
-
+          <div className="bg-white px-5 md:px-8 py-4 md:py-5 rounded-2xl md:rounded-full shadow-lg border border-gray-100 max-w-[92vw] md:max-w-none">
+            <p className="text-[15px] md:text-[19px] font-[700] text-[#222] text-center leading-relaxed">
+              하지만! 영어 공부 핵심은…
+              <span className="relative inline px-1 font-[900] text-[#3b6cff]">
+                구조
+                <span className="absolute inset-x-0 bottom-1 h-[8px] bg-[#3b6cff]/20 -z-10 rounded-sm"></span>
+              </span>
+              에 있다는 사실!
+            </p>
+          </div>
+        </div>
       </section>
     </>
   );
